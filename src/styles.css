@@ -1,4 +1,6 @@
 :root {
+
+button, input, select, textarea { font-family: inherit; }
   --parchment: #f4ead6;
   --parchment-deep: #e2d2b5;
   --ink: #1b1512;
@@ -33,7 +35,7 @@ html, body, #app {
   overscroll-behavior: none;
   touch-action: none;
   background: #1b1512;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
   color: var(--ink);
 }
 
@@ -66,7 +68,7 @@ html, body, #app {
   position: absolute;
   left: 0;
   top: 0;
-  font-family: 'Cinzel', 'Noto Serif JP', serif;
+  font-family: 'Cinzel', 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 20px;
   color: #fff6ea;
@@ -157,13 +159,13 @@ html, body, #app {
   height: 30px;
   border: 2px solid var(--crimson-bright);
   color: var(--crimson-bright);
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 13px;
 }
 
 .loader-brand-name {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 18px;
   letter-spacing: 0.14em;
@@ -183,7 +185,7 @@ html, body, #app {
 }
 
 .loader-counter {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 700;
   font-size: 13px;
   letter-spacing: 0.14em;
@@ -271,7 +273,7 @@ html, body, #app {
 }
 
 .carousel-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: clamp(22px, 2.8vw, 32px);
   letter-spacing: 0.06em;
@@ -435,7 +437,7 @@ html, body, #app {
 }
 
 .entry-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 32px;
   letter-spacing: 0.08em;
@@ -472,7 +474,7 @@ html, body, #app {
   background: rgba(255, 250, 240, 0.85);
   border: 2.5px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 800;
   font-size: 15px;
   letter-spacing: 0.08em;
@@ -510,7 +512,7 @@ html, body, #app {
   border: 2px solid currentColor;
   display: grid;
   place-items: center;
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-size: 13px;
   font-weight: 900;
   flex-shrink: 0;
@@ -519,7 +521,7 @@ html, body, #app {
 .menu-arrow,
 .menu-meta {
   margin-left: auto;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', 'Noto Sans KR', sans-serif;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -602,7 +604,7 @@ html, body, #app {
 }
 
 .subpanel-head h3 {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 20px;
   letter-spacing: 0.1em;
@@ -654,7 +656,7 @@ html, body, #app {
   height: 38px;
   border: 2px solid var(--crimson);
   color: var(--crimson);
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 17px;
   display: grid;
@@ -665,7 +667,7 @@ html, body, #app {
 .chapter-info { flex: 1; }
 
 .chapter-row-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 800;
   font-size: 13px;
   letter-spacing: 0.06em;
@@ -733,7 +735,7 @@ html, body, #app {
 }
 
 .codex-meta h4 {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 20px;
   margin-top: 6px;
@@ -837,7 +839,7 @@ html, body, #app {
   height: 60px;
   border: 3px solid var(--crimson);
   color: var(--crimson);
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 28px;
   display: grid;
@@ -857,7 +859,7 @@ html, body, #app {
 }
 
 .story-speaker {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 16px;
   letter-spacing: 0.08em;
@@ -934,7 +936,7 @@ html, body, #app {
   box-shadow: 0 3px 0 var(--ink);
   display: grid;
   place-items: center;
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 18px;
   color: var(--crimson);
@@ -1074,7 +1076,7 @@ html, body, #app {
 }
 
 .combo-badge {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 20px;
   color: var(--crimson);
@@ -1116,7 +1118,7 @@ html, body, #app {
   border-radius: 50%;
   border: 2px solid var(--ink);
   background: #d8c8aa;
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-size: 11px;
   font-weight: 900;
   display: grid;
@@ -1150,7 +1152,7 @@ html, body, #app {
 }
 
 .boss-name {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 13px;
   letter-spacing: 0.14em;
@@ -1178,7 +1180,7 @@ html, body, #app {
   border-top: 2px solid var(--crimson);
   border-bottom: 2px solid var(--crimson);
   padding: 6px 20px;
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 700;
   font-size: 12.5px;
   letter-spacing: 0.12em;
@@ -1234,14 +1236,14 @@ html, body, #app {
 }
 
 .east-kanji {
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 15px;
   color: var(--crimson);
 }
 
 .east-text {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -1280,7 +1282,7 @@ html, body, #app {
 }
 
 .hazard-kanji {
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 13px;
   color: #fff6e4;
@@ -1474,7 +1476,7 @@ html, body, #app {
   height: 54px;
   border: 3px solid var(--crimson);
   color: var(--crimson);
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 22px;
   margin-bottom: 10px;
@@ -1483,7 +1485,7 @@ html, body, #app {
 }
 
 .game-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: clamp(30px, 4.5vw, 48px);
   letter-spacing: 0.1em;
@@ -1508,7 +1510,7 @@ html, body, #app {
 }
 
 .wood-btn {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 15px;
   letter-spacing: 0.12em;
@@ -1577,7 +1579,7 @@ html, body, #app {
   height: 44px;
   border: 2.5px solid var(--crimson);
   color: var(--crimson);
-  font-family: 'Noto Serif JP', serif;
+  font-family: 'Noto Serif JP', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 18px;
   display: grid;
@@ -1595,7 +1597,7 @@ html, body, #app {
 }
 
 .upgrade-name {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 17px;
 }
@@ -1627,7 +1629,7 @@ html, body, #app {
 }
 
 .stat-val {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 20px;
   color: var(--crimson);
@@ -1660,7 +1662,7 @@ html, body, #app {
   border: 2.5px solid var(--ink);
   background: rgba(255, 250, 240, 0.78);
   color: var(--ink);
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 800;
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -1676,7 +1678,7 @@ html, body, #app {
 }
 
 .settings-group-label {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -1803,7 +1805,7 @@ button:focus-visible,
 }
 
 .rotate-title {
-  font-family: 'Cinzel', serif;
+  font-family: 'Cinzel', 'Noto Serif KR', serif;
   font-weight: 900;
   font-size: 22px;
   letter-spacing: 0.1em;

@@ -36,10 +36,10 @@ export function createBaseStats(): PlayerStats {
 export const UPGRADE_POOL: UpgradeDef[] = [
   {
     id: 'fourth-fold',
-    name: 'Fourth Fold',
+    name: '네 번째 접힘',
     kanji: '四折',
     tag: 'CREASE',
-    description: '+1 max floor crease and +35% Snap polygon damage. Sketch huge quads to trap entire waves.',
+    description: '바닥 접힌 선 최대 +1, 스냅 다각형 피해 +35%. 거대한 사각형을 그려 적 무리를 통째로 가둬라.',
     maxStacks: 2,
     apply: (s) => {
       s.maxCreases += 1;
@@ -48,10 +48,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'crimson-cranes',
-    name: 'Crimson Cranes',
+    name: '붉은 학',
     kanji: '紅鶴',
     tag: 'CREASE',
-    description: 'Every enemy sliced by Snap launches 2 homing origami cranes that dive-bomb nearby foes.',
+    description: '스냅에 베인 적마다 유도 종이학 2마리가 날아올라 주변 적에게 급강하한다.',
     maxStacks: 2,
     apply: (s) => {
       s.crimsonCranesPerHit += 2;
@@ -59,10 +59,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'razor-crossing',
-    name: 'Razor Crossing',
+    name: '칼날 교차',
     kanji: '刃交',
     tag: 'CREASE',
-    description: 'Dashing or stepping across your own crease triggers a sudden shockwave slash along the line.',
+    description: '자신의 접힌 선을 대시로 가로지르거나 밟으면 선을 따라 충격파 베기가 터진다.',
     maxStacks: 2,
     apply: (s) => {
       s.razorCrossingDamage += 28;
@@ -70,10 +70,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'echo-fold',
-    name: 'Echo Fold',
+    name: '메아리 접힘',
     kanji: '残折',
     tag: 'CREASE',
-    description: 'Snapped creases reverberate 0.45s later for a second phantom slice dealing 55% damage.',
+    description: '스냅한 접힌 선이 0.45초 뒤 한 번 더 울려, 피해 55%의 환영 베기를 입힌다.',
     maxStacks: 2,
     apply: (s) => {
       s.echoFoldRatio += 0.55;
@@ -81,10 +81,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'blood-seal',
-    name: 'Blood Seal',
+    name: '피의 인장',
     kanji: '血印',
     tag: 'WARD',
-    description: 'Catching 2+ enemies inside a Sealed Polygon Snap restores +14 HP and boosts Max HP by +20.',
+    description: '봉인 다각형 스냅으로 적 2명 이상을 가두면 HP +14 회복, 최대 HP +20.',
     maxStacks: 2,
     apply: (s) => {
       s.snapHealOnMulti += 14;
@@ -94,10 +94,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'gale-step',
-    name: 'Gale Step',
+    name: '질풍 발걸음',
     kanji: '疾風',
     tag: 'DASH',
-    description: '+1 Fold-Dash charge, 25% faster dash recharge, and +1 extra mid-air Origami Flip.',
+    description: '접기 대시 충전 +1, 대시 재충전 25% 단축, 공중 오리가미 회전 +1회.',
     maxStacks: 2,
     apply: (s) => {
       s.maxDashCharges += 1;
@@ -108,10 +108,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'tempest-lunge',
-    name: 'Tempest Lunge',
+    name: '폭풍 돌진',
     kanji: '閃衝',
     tag: 'DASH',
-    description: 'Fold-Dashing through enemies slices them directly for 32 damage and grants +8 Ink Spirit.',
+    description: '접기 대시로 적을 통과하며 32 피해를 입히고 먹의 기운 +8을 얻는다.',
     maxStacks: 2,
     apply: (s) => {
       s.dashDamage += 32;
@@ -120,10 +120,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'ink-rend',
-    name: 'Ink Rend',
+    name: '먹 가르기',
     kanji: '墨裂',
     tag: 'BLADE',
-    description: 'Your 3rd combo finisher automatically etches a free floor crease across your swing and hits +25% harder.',
+    description: '3타 마무리가 휘두른 방향으로 바닥 접힌 선을 공짜로 새기고 피해가 25% 증가한다.',
     maxStacks: 1,
     apply: (s) => {
       s.comboFinisherCrease = true;
@@ -132,10 +132,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'thousand-cuts',
-    name: 'Thousand Cuts',
+    name: '천 번 베기',
     kanji: '千斬',
     tag: 'BLADE',
-    description: '+24% attack speed and +20% wider katana slash arcs for relentless combos.',
+    description: '공격 속도 +24%, 카타나 베기 범위 +20%로 쉼 없이 연속 공격.',
     maxStacks: 3,
     apply: (s) => {
       s.attackSpeedMul *= 1.24;
@@ -144,10 +144,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'spirit-well',
-    name: 'Spirit Reservoir',
+    name: '영혼의 먹통',
     kanji: '霊墨',
     tag: 'WARD',
-    description: '+45% faster Ink Spirit charge for [R] Crane Storm and [F] Thousand-Fold Flash + instant +50 Spirit.',
+    description: '[R] 학의 폭풍과 [F] 천 겹 섬광용 먹의 기운 충전 +45% 빨라지고, 즉시 기운 +50.',
     maxStacks: 2,
     apply: (s) => {
       s.spiritGainMul += 0.45;
@@ -156,10 +156,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'torn-edge',
-    name: 'Torn Edge',
+    name: '찢어진 모서리',
     kanji: '裂縁',
     tag: 'CREASE',
-    description: 'Enemies struck by Snap bleed crimson ink for 16 damage/sec over 3s. Snap width +30%.',
+    description: '스냅에 맞은 적이 3초간 초당 16 피해의 붉은 먹물을 흘린다. 스냅 폭 +30%.',
     maxStacks: 2,
     apply: (s) => {
       s.bleedDps += 16;
@@ -168,10 +168,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'paper-guard',
-    name: 'Paper Ward',
+    name: '종이 수호',
     kanji: '紙護',
     tag: 'WARD',
-    description: 'Fold a glowing ward at the start of every Act that negates 1 full hit + restores 25 HP now.',
+    description: '매 막이 시작될 때 빛나는 수호막을 접어 한 번의 공격을 완전히 막고, 지금 HP 25를 회복한다.',
     maxStacks: 1,
     apply: (s) => {
       s.paperGuardPerWave = 1;
@@ -181,10 +181,10 @@ export const UPGRADE_POOL: UpgradeDef[] = [
   },
   {
     id: 'grand-origami',
-    name: 'Grand Seal',
+    name: '대인장',
     kanji: '大折',
     tag: 'CREASE',
-    description: '+35% base Snap damage and +20% katana damage. Pure lethal woodblock mastery.',
+    description: '기본 스냅 피해 +35%, 카타나 피해 +20%. 목판화의 정수가 담긴 치명적 경지.',
     maxStacks: 3,
     apply: (s) => {
       s.snapBaseDamage = Math.round(s.snapBaseDamage * 1.35);

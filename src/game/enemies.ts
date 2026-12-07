@@ -127,10 +127,10 @@ export class EnemyManager {
     visual.root.add(hpBarFill);
 
     const baseStats = {
-      crane: { name: 'Paper Crane', hp: 54, speed: 4.5, damage: 13, radius: 0.62, score: 120 },
-      oni: { name: 'Folded Oni', hp: 162, speed: 2.8, damage: 22, radius: 1.05, score: 280 },
-      talisman: { name: 'Ink Talisman', hp: 62, speed: 3.4, damage: 13, radius: 0.66, score: 170 },
-      shogun: { name: 'KURO-ORU · ORIGAMI SHOGUN', hp: 680, speed: 4.0, damage: 25, radius: 1.25, score: 1500 },
+      crane: { name: '종이학', hp: 54, speed: 4.5, damage: 13, radius: 0.62, score: 120 },
+      oni: { name: '접힌 오니', hp: 162, speed: 2.8, damage: 22, radius: 1.05, score: 280 },
+      talisman: { name: '먹 부적', hp: 62, speed: 3.4, damage: 13, radius: 0.66, score: 170 },
+      shogun: { name: '쿠로오루 · 오리가미 쇼군', hp: 680, speed: 4.0, damage: 25, radius: 1.25, score: 1500 },
     }[kind];
 
     const maxHp = Math.round(baseStats.hp * waveScale);

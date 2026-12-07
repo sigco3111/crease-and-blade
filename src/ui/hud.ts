@@ -25,6 +25,9 @@ export interface HudCallbacks {
 
 type TitleSubView = 'main' | 'chapters' | 'codex' | 'settings';
 
+const TAG_KO: Record<string, string> = { CREASE: '접힘', BLADE: '검', DASH: '대시', WARD: '수호' };
+const CAT_KO: Record<string, string> = { HERO: '주인공', FOE: '적', BOSS: '보스', ART: '기술' };
+
 const SLASH_SVG = `<svg viewBox="0 0 40 40" fill="none"><path d="M8 31C14 21 22 14 33 8C27 19 20 27 11 33L8 31Z" fill="#d92b24" stroke="#1b1512" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 28L29 12" stroke="#fff6ea" stroke-width="2" stroke-linecap="round"/></svg>`;
 const JUMP_SVG = `<svg viewBox="0 0 40 40" fill="none"><path d="M20 8L30 20H24V31H16V20H10L20 8Z" fill="#fff5eb" stroke="#1b1512" stroke-width="2.3" stroke-linejoin="round"/><path d="M11 29C15 26 25 26 29 29" stroke="#d92b24" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 const DASH_SVG = `<svg viewBox="0 0 40 40" fill="none"><path d="M6 15H17M4 21H15M8 27H18" stroke="#1b1512" stroke-width="2.4" stroke-linecap="round"/><path d="M22 10L34 20L22 30L25 20L22 10Z" fill="#1b1512" stroke="#d92b24" stroke-width="2" stroke-linejoin="round"/></svg>`;
@@ -86,9 +89,9 @@ export class HudController {
     this.topRightLayer.className = 'hud-top-right';
     this.topRightLayer.style.display = 'none';
     this.topRightLayer.innerHTML = `
-      <button class="icon-btn" id="btn-a11y" title="Controls & Accessibility" aria-label="Controls and Accessibility Settings">調</button>
-      <button class="icon-btn" id="btn-mute" title="Mute / Unmute (M)" aria-label="Mute audio">♪</button>
-      <button class="icon-btn" id="btn-pause" title="Pause (Esc)" aria-label="Pause game">❚❚</button>
+      <button class="icon-btn" id="btn-a11y" title="조작 및 접근성" aria-label="조작 및 접근성 설정">調</button>
+      <button class="icon-btn" id="btn-mute" title="음소거 / 해제 (M)" aria-label="소리 끄기">♪</button>
+      <button class="icon-btn" id="btn-pause" title="일시정지 (Esc)" aria-label="게임 일시정지">❚❚</button>
     `;
     this.muteBtn = this.topRightLayer.querySelector<HTMLButtonElement>('#btn-mute');
     this.topRightLayer.querySelector('#btn-a11y')?.addEventListener('click', () => {
@@ -122,7 +125,7 @@ export class HudController {
     rotateOverlay.id = 'rotate-overlay';
     rotateOverlay.setAttribute('role', 'dialog');
     rotateOverlay.setAttribute('aria-modal', 'true');
-    rotateOverlay.setAttribute('aria-label', 'Rotate device to landscape');
+    rotateOverlay.setAttribute('aria-label', '기기를 가로로 돌려 주세요');
     rotateOverlay.innerHTML = `
       <div class="rotate-card">
         <div class="hanko-stamp small">横</div>
@@ -135,9 +138,9 @@ export class HudController {
             <path d="M60 58L61 66L69 64" stroke="#d92b24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <h2 class="rotate-title">ROTATE TO LANDSCAPE</h2>
-        <p class="rotate-desc">Turn your phone sideways for full widescreen combat and comfortable two-thumb controls.</p>
-        <button class="wood-btn compact-btn" id="btn-lock-landscape">Enter Landscape Fullscreen</button>
+        <h2 class="rotate-title">가로 화면으로 돌려 주세요</h2>
+        <p class="rotate-desc">휴대폰을 가로로 돌리면 와이드 화면에서 양손 엄지로 편하게 전투할 수 있어요.</p>
+        <button class="wood-btn compact-btn" id="btn-lock-landscape">가로 전체화면으로 전환</button>
       </div>
     `;
     rotateOverlay.querySelector('#btn-lock-landscape')?.addEventListener('click', () => {
@@ -230,11 +233,11 @@ export class HudController {
       jumpBtn.classList.toggle('ready-gold', specialJump);
       if (this.touchJumpBadge) {
         this.touchJumpBadge.textContent = s.isWallRunning
-          ? 'VAULT'
+          ? '도약'
           : s.enemyVaultReady
-            ? 'VAULT'
+            ? '도약'
             : s.wallKickReady
-              ? 'WALL'
+              ? '벽'
               : '';
         this.touchJumpBadge.classList.toggle('show', specialJump);
       }
@@ -289,7 +292,7 @@ export class HudController {
     this.topRightLayer.style.display = inRun ? 'flex' : 'none';
     if (this.muteBtn) {
       this.muteBtn.textContent = snap.muted ? '✕' : '♪';
-      this.muteBtn.setAttribute('aria-label', snap.muted ? 'Unmute audio' : 'Mute audio');
+      this.muteBtn.setAttribute('aria-label', snap.muted ? '소리 켜기' : '소리 끄기');
     }
 
     if (inRun) {
@@ -347,7 +350,7 @@ export class HudController {
     this.hudLayer.innerHTML = `
       <div class="hud-top-left">
         <div class="hp-row">
-          <div class="enso-emblem${s.shieldActive ? ' ward-on' : ''}${s.isParrying ? ' parry-on' : ''}" title="${s.shieldActive ? 'Paper Ward Active' : 'Origami Ronin'}">${s.isParrying ? '弾' : s.shieldActive ? '護' : '刃'}</div>
+          <div class="enso-emblem${s.shieldActive ? ' ward-on' : ''}${s.isParrying ? ' parry-on' : ''}" title="${s.shieldActive ? '종이 수호 발동 중' : '오리가미 낭인'}">${s.isParrying ? '弾' : s.shieldActive ? '護' : '刃'}</div>
           <div class="bars-stack">
             <div class="hp-shell">
               <div class="hp-fill" style="width:${hpPct.toFixed(1)}%"></div>
@@ -355,18 +358,18 @@ export class HudController {
             </div>
             <div class="spirit-shell${s.ultimateReady ? ' full-spirit' : s.craneStormReady ? ' mid-spirit' : ''}">
               <div class="spirit-fill" style="width:${spiritPct.toFixed(1)}%"></div>
-              <span class="spirit-notch" title="50 Spirit · Crane Storm"></span>
-              <div class="spirit-text">SPIRIT ${Math.floor(s.spirit)} / ${s.maxSpirit}</div>
+              <span class="spirit-notch" title="기운 50 · 학의 폭풍"></span>
+              <div class="spirit-text">기운 ${Math.floor(s.spirit)} / ${s.maxSpirit}</div>
             </div>
           </div>
         </div>
         <div class="meta-strip">
           <span class="ink-pill">${s.chapterTitle}</span>
-          ${s.lockedInArena ? `<span class="ink-pill crimson">FOES ${s.enemiesRemaining}</span>` : `<span class="ink-pill">ROAD OPEN</span>`}
-          ${s.isWallRunning ? `<span class="ink-pill gold">WALL-SPRINT</span>` : s.parkourBadge ? `<span class="ink-pill gold">${s.parkourBadge}</span>` : ''}
-          <span class="ink-pill">SCORE ${s.score.toLocaleString()}</span>
+          ${s.lockedInArena ? `<span class="ink-pill crimson">적 ${s.enemiesRemaining}</span>` : `<span class="ink-pill">길 열림</span>`}
+          ${s.isWallRunning ? `<span class="ink-pill gold">벽 질주</span>` : s.parkourBadge ? `<span class="ink-pill gold">${s.parkourBadge}</span>` : ''}
+          <span class="ink-pill">점수 ${s.score.toLocaleString()}</span>
         </div>
-        ${s.combo >= 2 ? `<div class="combo-badge">×${s.combo} COMBO</div>` : ''}
+        ${s.combo >= 2 ? `<div class="combo-badge">×${s.combo} 콤보</div>` : ''}
       </div>
 
       <div class="hud-top-center">
@@ -390,7 +393,7 @@ export class HudController {
         s.advanceEastPrompt
           ? `<div class="advance-east-badge">
                <span class="east-kanji">東へ</span>
-               <span class="east-text">ADVANCE EAST</span>
+               <span class="east-text">동쪽으로 전진</span>
                <span class="east-arrow">→</span>
              </div>`
           : ''
@@ -410,56 +413,56 @@ export class HudController {
           ? `<div class="skill-bar">
               <div class="skill-slot">
                 <div class="skill-circle">${SLASH_SVG}</div>
-                <span class="skill-key">LMB · SLASH</span>
+                <span class="skill-key">LMB · 베기</span>
               </div>
               <div class="skill-slot">
-                ${s.enemyVaultReady ? `<div class="seal-callout gold">VAULT!</div>` : s.wallKickReady ? `<div class="seal-callout gold">WALL-KICK</div>` : ''}
+                ${s.enemyVaultReady ? `<div class="seal-callout gold">도약!</div>` : s.wallKickReady ? `<div class="seal-callout gold">벽 차기</div>` : ''}
                 <div class="skill-circle${s.isWallRunning || s.wallKickReady || s.enemyVaultReady ? ' ready-gold' : ''}">${JUMP_SVG}</div>
-                <span class="skill-key">SPACE · JUMP</span>
+                <span class="skill-key">SPACE · 점프</span>
               </div>
               <div class="skill-slot">
                 <div class="skill-circle${s.isSliding ? ' ready-seal' : s.slideCooldownFrac < 0.99 ? ' dimmed' : ''}">${SLIDE_SVG}</div>
-                <span class="skill-key">C · SLIDE</span>
+                <span class="skill-key">C · 슬라이드</span>
               </div>
               <div class="skill-slot">
                 <div class="skill-circle${s.isDiveKicking || s.enemyVaultReady ? ' ready-gold' : s.kickCooldownFrac < 0.99 ? ' dimmed' : ''}">${KICK_SVG}</div>
-                <span class="skill-key">V · KICK</span>
+                <span class="skill-key">V · 발차기</span>
               </div>
               <div class="skill-slot">
                 <div class="skill-circle${s.dashCharges === 0 ? ' dimmed' : ''}">
                   <div class="skill-pips">${dashPips}</div>
                   ${DASH_SVG}
                 </div>
-                <span class="skill-key">SHIFT · DASH</span>
+                <span class="skill-key">SHIFT · 대시</span>
               </div>
               <div class="skill-slot">
-                ${s.isParrying ? `<div class="seal-callout gold">PARRY!</div>` : ''}
+                ${s.isParrying ? `<div class="seal-callout gold">패링!</div>` : ''}
                 <div class="skill-circle${s.isParrying ? ' ready-gold' : s.parryCooldownFrac < 0.99 ? ' dimmed' : ''}">${PARRY_SVG}</div>
-                <span class="skill-key">Q · PARRY</span>
+                <span class="skill-key">Q · 패링</span>
               </div>
               <span class="skill-dot"></span>
               <div class="skill-slot">
-                ${s.polygonSealed ? `<div class="seal-callout">SEAL READY!</div>` : ''}
+                ${s.polygonSealed ? `<div class="seal-callout">봉인 준비!</div>` : ''}
                 <div class="skill-circle${s.polygonSealed ? ' ready-seal' : s.activeCreases === 0 ? ' dimmed' : ''}">
                   <div class="skill-pips">${creasePips}</div>
                   ${SNAP_SVG}
                 </div>
-                <span class="skill-key">RMB/E · SNAP</span>
+                <span class="skill-key">RMB/E · 스냅</span>
               </div>
               <div class="skill-slot">
                 <div class="skill-circle${s.craneStormReady ? ' ready-spirit' : ' dimmed'}">
                   <span class="spirit-cost-tag">50</span>
                   ${CRANE_SVG}
                 </div>
-                <span class="skill-key">R · CRANES</span>
+                <span class="skill-key">R · 학의 폭풍</span>
               </div>
               <div class="skill-slot">
-                ${s.ultimateReady ? `<div class="seal-callout gold">FLASH READY!</div>` : ''}
+                ${s.ultimateReady ? `<div class="seal-callout gold">섬광 준비!</div>` : ''}
                 <div class="skill-circle${s.ultimateReady ? ' ready-ult' : ' dimmed'}">
                   <span class="spirit-cost-tag">100</span>
                   ${FLASH_SVG}
                 </div>
-                <span class="skill-key">F · FLASH</span>
+                <span class="skill-key">F · 섬광</span>
               </div>
             </div>`
           : ''
@@ -501,8 +504,8 @@ export class HudController {
                 ${b.lines.map((line) => `<p>${line}</p>`).join('')}
               </div>
               <div class="story-footer">
-                <span class="story-hint">Press SPACE / ENTER or click to continue</span>
-                <button class="wood-btn compact-btn" id="btn-story-next">Draw Blade →</button>
+                <span class="story-hint">SPACE / ENTER 또는 클릭하여 계속</span>
+                <button class="wood-btn compact-btn" id="btn-story-next">칼을 뽑다 →</button>
               </div>
             </div>
           </div>
@@ -524,11 +527,11 @@ export class HudController {
           <button class="upgrade-card" data-id="${u.id}">
             <div class="upgrade-head">
               <div class="upgrade-kanji">${u.kanji}</div>
-              <span class="upgrade-tag">${u.tag}</span>
+              <span class="upgrade-tag">${TAG_KO[u.tag] ?? u.tag}</span>
             </div>
             <div class="upgrade-name">${u.name}</div>
             <div class="upgrade-desc">${u.description}</div>
-            <div class="upgrade-hotkey">PRESS [${idx + 1}] OR CLICK</div>
+            <div class="upgrade-hotkey">[${idx + 1}] 키 또는 클릭</div>
           </button>`
         )
         .join('');
@@ -537,8 +540,8 @@ export class HudController {
         <div class="overlay">
           <div class="scroll-panel">
             <div class="hanko-stamp">秘伝</div>
-            <h2 class="game-title" style="font-size:30px">SEAL SHATTERED · ACT ${s.chapterIndex}</h2>
-            <p class="subtitle">Inscribe one Origami Scroll technique before striding East</p>
+            <h2 class="game-title" style="font-size:30px">봉인 파괴 · 제${s.chapterIndex}막</h2>
+            <p class="subtitle">동쪽으로 나아가기 전에 오리가미 두루마리 기술 하나를 새기세요</p>
             <div class="upgrade-grid">${cards}</div>
           </div>
         </div>
@@ -559,11 +562,11 @@ export class HudController {
         <div class="overlay">
           <div class="scroll-panel ${showA11y ? 'a11y-panel' : 'compact'}">
             <div class="hanko-stamp">${showA11y ? '調' : '休'}</div>
-            <h2 class="game-title" style="font-size:28px">${showA11y ? 'CONTROLS & ACCESSIBILITY' : 'PAUSED'}</h2>
-            <p class="subtitle">${s.chapterTitle} · Score ${s.score.toLocaleString()}</p>
+            <h2 class="game-title" style="font-size:28px">${showA11y ? '조작 및 접근성' : '일시정지'}</h2>
+            <p class="subtitle">${s.chapterTitle} · 점수 ${s.score.toLocaleString()}</p>
             <div class="pause-tabs">
-              <button class="pause-tab-btn${!showA11y ? ' active' : ''}" id="ptab-menu">Journey</button>
-              <button class="pause-tab-btn${showA11y ? ' active' : ''}" id="ptab-a11y">Touch &amp; Accessibility</button>
+              <button class="pause-tab-btn${!showA11y ? ' active' : ''}" id="ptab-menu">여정</button>
+              <button class="pause-tab-btn${showA11y ? ' active' : ''}" id="ptab-a11y">터치 및 접근성</button>
             </div>
             ${
               showA11y
@@ -571,9 +574,9 @@ export class HudController {
                 : ''
             }
             <div class="btn-row" style="margin-top:20px">
-              <button class="wood-btn" id="btn-resume">Resume</button>
-              <button class="wood-btn secondary" id="btn-restart">Restart Act</button>
-              <button class="wood-btn secondary" id="btn-menu">Title Menu</button>
+              <button class="wood-btn" id="btn-resume">계속하기</button>
+              <button class="wood-btn secondary" id="btn-restart">이 막 다시 시작</button>
+              <button class="wood-btn secondary" id="btn-menu">타이틀 메뉴</button>
             </div>
           </div>
         </div>
@@ -620,23 +623,23 @@ export class HudController {
         <div class="overlay">
           <div class="scroll-panel compact">
             <div class="hanko-stamp">${won ? '勝' : '破'}</div>
-            <h2 class="game-title" style="font-size:34px">${won ? 'GRAND FOLIO RESTORED' : 'PAPER TORN'}</h2>
+            <h2 class="game-title" style="font-size:34px">${won ? '대서책 복원' : '종이가 찢어졌다'}</h2>
             <p class="subtitle">${
               won
-                ? 'Kuro-Oru fell beneath the Pagoda eaves. The Eastern Shrine Road breathes again.'
-                : `Fallen during ${s.chapterTitle}. Refold and strike sharper.`
+                ? '쿠로오루가 탑 처마 아래에서 쓰러졌다. 동쪽 신사길이 다시 숨을 쉰다.'
+                : `${s.chapterTitle}에서 쓰러졌다. 다시 접고 더 날카롭게 베어라.`
             }</p>
             <div class="stats-grid">
-              <div class="stat-cell"><div class="stat-val">${s.score.toLocaleString()}</div><div class="stat-lbl">Score</div></div>
-              <div class="stat-cell"><div class="stat-val">${s.kills}</div><div class="stat-lbl">Foes Sliced</div></div>
-              <div class="stat-cell"><div class="stat-val">${s.snapsLanded}</div><div class="stat-lbl">Snaps</div></div>
-              <div class="stat-cell"><div class="stat-val">${s.maxPolygonKills}</div><div class="stat-lbl">Best Fold Kill</div></div>
-              <div class="stat-cell"><div class="stat-val">ACT ${s.chapterIndex}</div><div class="stat-lbl">Chapter</div></div>
-              <div class="stat-cell"><div class="stat-val">${timeStr}</div><div class="stat-lbl">Time</div></div>
+              <div class="stat-cell"><div class="stat-val">${s.score.toLocaleString()}</div><div class="stat-lbl">점수</div></div>
+              <div class="stat-cell"><div class="stat-val">${s.kills}</div><div class="stat-lbl">벤 적</div></div>
+              <div class="stat-cell"><div class="stat-val">${s.snapsLanded}</div><div class="stat-lbl">스냅</div></div>
+              <div class="stat-cell"><div class="stat-val">${s.maxPolygonKills}</div><div class="stat-lbl">최고 접힘 처치</div></div>
+              <div class="stat-cell"><div class="stat-val">제${s.chapterIndex}막</div><div class="stat-lbl">챕터</div></div>
+              <div class="stat-cell"><div class="stat-val">${timeStr}</div><div class="stat-lbl">시간</div></div>
             </div>
             <div class="btn-row">
-              <button class="wood-btn" id="btn-retry">${won ? 'Play Journey Again' : `Retry Act ${s.chapterIndex}`}</button>
-              <button class="wood-btn secondary" id="btn-title">Entry Menu</button>
+              <button class="wood-btn" id="btn-retry">${won ? '여정 다시 하기' : `제${s.chapterIndex}막 재도전`}</button>
+              <button class="wood-btn secondary" id="btn-title">입구 메뉴</button>
             </div>
           </div>
         </div>
@@ -655,7 +658,7 @@ export class HudController {
     const slide = LOADER_SLIDES[this.slideIdx];
     const dots = LOADER_SLIDES.map(
       (_, i) =>
-        `<button class="carousel-dot${i === this.slideIdx ? ' active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`
+        `<button class="carousel-dot${i === this.slideIdx ? ' active' : ''}" data-slide="${i}" aria-label="슬라이드 ${i + 1}"></button>`
     ).join('');
 
     this.overlayLayer.innerHTML = `
@@ -665,7 +668,7 @@ export class HudController {
             <div class="loader-brand">
               <span class="mini-hanko">折刃</span>
               <span class="loader-brand-name">CREASE <span>&amp;</span> BLADE</span>
-              <span class="loader-edition">2.5D WOODBLOCK ADVENTURE</span>
+              <span class="loader-edition">2.5D 목판화 어드벤처</span>
             </div>
             <div class="loader-counter" id="loader-counter">0${this.slideIdx + 1} / 0${LOADER_SLIDES.length}</div>
           </div>
@@ -673,8 +676,8 @@ export class HudController {
           <div class="carousel-stage">
             <img class="carousel-img" id="carousel-img" src="${slide.image}" alt="${slide.title}" />
             <div class="carousel-shade"></div>
-            <button class="carousel-nav prev" id="c-prev" aria-label="Previous slide">‹</button>
-            <button class="carousel-nav next" id="c-next" aria-label="Next slide">›</button>
+            <button class="carousel-nav prev" id="c-prev" aria-label="이전 슬라이드">‹</button>
+            <button class="carousel-nav next" id="c-next" aria-label="다음 슬라이드">›</button>
             <div class="carousel-caption">
               <div class="carousel-tag" id="c-tag">${slide.chapterTag}</div>
               <h2 class="carousel-title" id="c-title">${slide.title}</h2>
@@ -684,7 +687,7 @@ export class HudController {
 
           <div class="loader-footer">
             <div class="loader-tip-block">
-              <span class="tip-badge">SCROLL TIP</span>
+              <span class="tip-badge">두루마리 팁</span>
               <span class="tip-text" id="c-tip">${slide.tip}</span>
               <div class="carousel-dots" id="c-dots">${dots}</div>
             </div>
@@ -719,8 +722,8 @@ export class HudController {
     const pct = Math.round((s.loadLoaded / Math.max(1, s.loadTotal)) * 100);
     if (s.assetsReady) {
       return `
-        <div class="ready-status">ALL 3D ORIGAMI WARRIORS LOADED</div>
-        <button class="wood-btn pulse-enter" id="btn-enter-shrine">Enter Shrine →</button>
+        <div class="ready-status">3D 오리가미 전사 로딩 완료</div>
+        <button class="wood-btn pulse-enter" id="btn-enter-shrine">신사로 입장 →</button>
       `;
     }
     return `
@@ -787,17 +790,17 @@ export class HudController {
               <div class="chapter-row-title">${ch.title}</div>
               <div class="chapter-row-sub">${ch.subtitle}</div>
             </div>
-            <span class="chapter-go">PLAY →</span>
+            <span class="chapter-go">플레이 →</span>
           </button>`
       ).join('');
 
       subModal = `
         <div class="menu-subpanel">
           <div class="subpanel-head">
-            <h3>CHAPTER SELECT</h3>
+            <h3>챕터 선택</h3>
             <button class="close-sub" id="btn-close-sub">✕</button>
           </div>
-          <p class="subpanel-note">Jump directly to any Act along the Eastern Shrine Road.</p>
+          <p class="subpanel-note">동쪽 신사길의 원하는 막으로 바로 이동하세요.</p>
           <div class="chapter-list">${rows}</div>
         </div>
       `;
@@ -813,18 +816,18 @@ export class HudController {
       subModal = `
         <div class="menu-subpanel codex-panel">
           <div class="subpanel-head">
-            <h3>ORIGAMI CODEX</h3>
+            <h3>오리가미 도감</h3>
             <button class="close-sub" id="btn-close-sub">✕</button>
           </div>
           <div class="codex-tabs">${tabs}</div>
           <div class="codex-card">
             <img class="codex-art" src="${entry.image}" alt="${entry.name}" />
             <div class="codex-meta">
-              <span class="codex-badge">${entry.category}</span>
+              <span class="codex-badge">${CAT_KO[entry.category] ?? entry.category}</span>
               <h4>${entry.name}</h4>
               <div class="codex-sub">${entry.subtitle}</div>
               <p class="codex-lore">${entry.lore}</p>
-              <div class="codex-tactic"><strong>TACTICS:</strong> ${entry.tactics}</div>
+              <div class="codex-tactic"><strong>공략:</strong> ${entry.tactics}</div>
             </div>
           </div>
         </div>
@@ -833,8 +836,8 @@ export class HudController {
       subModal = `
         <div class="menu-subpanel settings-subpanel">
           <div class="subpanel-head">
-            <h3>SHRINE &amp; ACCESSIBILITY SETTINGS</h3>
-            <button class="close-sub" id="btn-close-sub" aria-label="Close settings">✕</button>
+            <h3>신사 및 접근성 설정</h3>
+            <button class="close-sub" id="btn-close-sub" aria-label="설정 닫기">✕</button>
           </div>
           <div class="settings-list settings-scroll">
             ${this.renderSettingsRowsHtml(s.settings)}
@@ -849,49 +852,49 @@ export class HudController {
           <div class="entry-crest">
             <div class="hanko-stamp small">折刃</div>
             <div>
-              <div class="entry-kicker">2.5D WOODBLOCK ACTION ADVENTURE</div>
+              <div class="entry-kicker">2.5D 목판화 액션 어드벤처</div>
               <h1 class="entry-title">CREASE <span>&amp;</span> BLADE</h1>
             </div>
           </div>
 
           <p class="entry-tagline">
-            Stride the Eastern Shrine Road across broken chasms, spike traps, and Kuro-Oru’s Pagoda.
-            Wall-Sprint chasms, Parry ink orbs, etch crimson creases, and unleash Spirit Arts.
+            끊어진 낭떠러지와 가시 덫을 지나 쿠로오루의 탑까지 동쪽 신사길을 걸어가세요.
+            벽 질주로 낭떠러지를 건너고, 먹구슬을 패링하고, 붉은 접힌 선을 새기고, 영혼의 기술을 해방하세요.
           </p>
 
           <nav class="entry-nav">
             <button class="menu-item primary" id="m-begin">
               <span class="menu-kanji">始</span>
-              <span>Begin Journey</span>
+              <span>여정 시작</span>
               <span class="menu-arrow">→</span>
             </button>
             <button class="menu-item${this.titleSubView === 'chapters' ? ' active' : ''}" id="m-chapters">
               <span class="menu-kanji">章</span>
-              <span>Chapter Select</span>
-              <span class="menu-meta">5 Acts</span>
+              <span>챕터 선택</span>
+              <span class="menu-meta">5개 막</span>
             </button>
             <button class="menu-item${this.titleSubView === 'codex' ? ' active' : ''}" id="m-codex">
               <span class="menu-kanji">録</span>
-              <span>Origami Codex</span>
-              <span class="menu-meta">Lore &amp; Foes</span>
+              <span>오리가미 도감</span>
+              <span class="menu-meta">세계관 · 적</span>
             </button>
             <button class="menu-item${this.titleSubView === 'settings' ? ' active' : ''}" id="m-settings">
               <span class="menu-kanji">調</span>
-              <span>Settings</span>
-              <span class="menu-meta">${s.muted ? 'Muted' : 'Audio On'}</span>
+              <span>설정</span>
+              <span class="menu-meta">${s.muted ? '음소거' : '소리 켜짐'}</span>
             </button>
           </nav>
 
           <div class="entry-controls-mini">
-            <div><strong>WASD / Arrows</strong> Move 2.5D</div>
-            <div><strong>SPACE</strong> Jump · Wall-Kick · Vault</div>
-            <div><strong>C / CTRL</strong> Kinetic Slide · Vault</div>
-            <div><strong>V / X</strong> Kick · Enemy Vault · Dive</div>
-            <div><strong>LMB / J</strong> Slash · S+LMB Plunge</div>
-            <div><strong>SHIFT / K</strong> Fold-Dash</div>
-            <div><strong>Q</strong> Ink Parry &amp; Deflect</div>
-            <div><strong>RMB / E</strong> Snap Polygon Seal</div>
-            <div><strong>R / F</strong> Crane Storm · Flash</div>
+            <div><strong>WASD / Arrows</strong> 이동 (2.5D)</div>
+            <div><strong>SPACE</strong> 점프 · 벽 차기 · 도약</div>
+            <div><strong>C / CTRL</strong> 슬라이드 · 도약</div>
+            <div><strong>V / X</strong> 발차기 · 적 도약 · 급강하</div>
+            <div><strong>LMB / J</strong> 베기 · S+LMB 내리찍기</div>
+            <div><strong>SHIFT / K</strong> 접기 대시</div>
+            <div><strong>Q</strong> 먹 패링 · 쳐내기</div>
+            <div><strong>RMB / E</strong> 다각형 봉인 스냅</div>
+            <div><strong>R / F</strong> 학의 폭풍 · 섬광</div>
           </div>
         </aside>
 
@@ -899,7 +902,7 @@ export class HudController {
           ${subModal}
           <div class="diorama-plaque">
             <span class="diorama-dot"></span>
-            LIVE SHRINE DIORAMA · ACT I — WHISPERING TORII
+            실시간 신사 디오라마 · 제1막 — 속삭이는 토리이
           </div>
         </div>
       </div>
@@ -946,85 +949,85 @@ export class HudController {
 
   private renderSettingsRowsHtml(st: GameSettings): string {
     return `
-      <div class="settings-group-label">ACCESSIBILITY &amp; PHONE CONTROLS</div>
+      <div class="settings-group-label">접근성 및 휴대폰 조작</div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Reduced Motion</div>
-          <div class="setting-desc">Disables kinetic motion blur, camera zoom punches, and screen shake</div>
+          <div class="setting-name">움직임 줄이기</div>
+          <div class="setting-desc">모션 블러, 카메라 줌 연출, 화면 흔들림을 끕니다</div>
         </div>
-        <button class="toggle-pill${st.reducedMotion ? ' on' : ''}" id="set-reduced" aria-pressed="${st.reducedMotion}">${st.reducedMotion ? 'ON' : 'OFF'}</button>
+        <button class="toggle-pill${st.reducedMotion ? ' on' : ''}" id="set-reduced" aria-pressed="${st.reducedMotion}">${st.reducedMotion ? '켜짐' : '꺼짐'}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">High-Contrast HUD</div>
-          <div class="setting-desc">High-legibility borders, deep solid badges, and bright touch outlines</div>
+          <div class="setting-name">고대비 HUD</div>
+          <div class="setting-desc">가독성 높은 테두리와 진한 배지, 밝은 터치 윤곽선</div>
         </div>
-        <button class="toggle-pill${st.highContrast ? ' on' : ''}" id="set-contrast" aria-pressed="${st.highContrast}">${st.highContrast ? 'ON' : 'OFF'}</button>
+        <button class="toggle-pill${st.highContrast ? ' on' : ''}" id="set-contrast" aria-pressed="${st.highContrast}">${st.highContrast ? '켜짐' : '꺼짐'}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Parry &amp; Parkour Assist</div>
-          <div class="setting-desc">Wider Parry timing (0.68s), larger Wall-Kick &amp; Enemy Vault reach, touch auto-aim</div>
+          <div class="setting-name">패링 · 파쿠르 보조</div>
+          <div class="setting-desc">패링 판정 시간 확대(0.68초), 벽 차기·적 도약 범위 확대, 터치 자동 조준</div>
         </div>
-        <button class="toggle-pill${st.assistParry ? ' on' : ''}" id="set-assist" aria-pressed="${st.assistParry}">${st.assistParry ? 'ON' : 'OFF'}</button>
+        <button class="toggle-pill${st.assistParry ? ' on' : ''}" id="set-assist" aria-pressed="${st.assistParry}">${st.assistParry ? '켜짐' : '꺼짐'}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Touch Layout Hand</div>
-          <div class="setting-desc">Mirror floating thumbstick and action arc for left-handed thumb play</div>
+          <div class="setting-name">터치 배치 손</div>
+          <div class="setting-desc">왼손잡이용으로 조이스틱과 액션 버튼 배치를 좌우 반전합니다</div>
         </div>
-        <button class="toggle-pill${st.leftHanded ? ' on' : ''}" id="set-handed">${st.leftHanded ? 'LEFT-HAND' : 'RIGHT-HAND'}</button>
+        <button class="toggle-pill${st.leftHanded ? ' on' : ''}" id="set-handed">${st.leftHanded ? '왼손' : '오른손'}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Touch Button Size</div>
-          <div class="setting-desc">Enlarge mobile touch buttons for comfortable reach and accuracy</div>
+          <div class="setting-name">터치 버튼 크기</div>
+          <div class="setting-desc">모바일 터치 버튼을 키워 더 편하고 정확하게 누릅니다</div>
         </div>
-        <button class="toggle-pill${st.touchScale !== 'normal' ? ' on' : ''}" id="set-tscale">${st.touchScale.toUpperCase()}</button>
+        <button class="toggle-pill${st.touchScale !== 'normal' ? ' on' : ''}" id="set-tscale">${({ normal: '보통', large: '크게', xl: '매우 크게' } as Record<string, string>)[st.touchScale] ?? st.touchScale}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">On-Screen Touch Pad</div>
-          <div class="setting-desc">Auto-detect touch screens or keep virtual controls always visible</div>
+          <div class="setting-name">화면 터치 패드</div>
+          <div class="setting-desc">터치 화면을 자동 감지하거나 가상 컨트롤을 항상 표시합니다</div>
         </div>
-        <button class="toggle-pill${st.alwaysShowTouch ? ' on' : ''}" id="set-showtouch" aria-pressed="${st.alwaysShowTouch}">${st.alwaysShowTouch ? 'ALWAYS ON' : 'AUTO'}</button>
+        <button class="toggle-pill${st.alwaysShowTouch ? ' on' : ''}" id="set-showtouch" aria-pressed="${st.alwaysShowTouch}">${st.alwaysShowTouch ? '항상 켜짐' : '자동'}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Haptic Vibration</div>
-          <div class="setting-desc">Gentle tactile pulse on parries, kicks, slides, and impacts on phones</div>
+          <div class="setting-name">햅틱 진동</div>
+          <div class="setting-desc">휴대폰에서 패링, 발차기, 슬라이드, 타격 시 가벼운 진동을 줍니다</div>
         </div>
-        <button class="toggle-pill${st.haptics ? ' on' : ''}" id="set-haptics" aria-pressed="${st.haptics}">${st.haptics ? 'ON' : 'OFF'}</button>
+        <button class="toggle-pill${st.haptics ? ' on' : ''}" id="set-haptics" aria-pressed="${st.haptics}">${st.haptics ? '켜짐' : '꺼짐'}</button>
       </div>
 
-      <div class="settings-group-label">AUDIO &amp; VISUALS</div>
+      <div class="settings-group-label">소리 및 화면</div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Sound &amp; Koto Audio</div>
-          <div class="setting-desc">Procedural woodblock slashes, slides, kicks, and taiko impacts</div>
+          <div class="setting-name">효과음 및 거문고 소리</div>
+          <div class="setting-desc">목판 베기, 슬라이드, 발차기, 북 타격음을 실시간 합성합니다</div>
         </div>
-        <button class="toggle-pill${!st.muted ? ' on' : ''}" id="set-audio" aria-pressed="${!st.muted}">${!st.muted ? 'ON' : 'MUTED'}</button>
+        <button class="toggle-pill${!st.muted ? ' on' : ''}" id="set-audio" aria-pressed="${!st.muted}">${!st.muted ? '켜짐' : '음소거'}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Camera Screen Shake</div>
-          <div class="setting-desc">Dynamic recoil on heavy katana finishers and Sealed Snaps</div>
+          <div class="setting-name">화면 흔들림</div>
+          <div class="setting-desc">강한 카타나 마무리와 봉인 스냅에 반동 연출을 줍니다</div>
         </div>
-        <button class="toggle-pill${st.screenShake ? ' on' : ''}" id="set-shake" aria-pressed="${st.screenShake}">${st.screenShake ? 'ON' : 'OFF'}</button>
+        <button class="toggle-pill${st.screenShake ? ' on' : ''}" id="set-shake" aria-pressed="${st.screenShake}">${st.screenShake ? '켜짐' : '꺼짐'}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Combat Hit-Stop</div>
-          <div class="setting-desc">Crisp micro-freeze frames on decisive blade &amp; dive-kick impacts</div>
+          <div class="setting-name">타격 정지 연출</div>
+          <div class="setting-desc">결정적인 칼날·급강하 발차기 타격 순간에 짧은 정지 프레임을 넣습니다</div>
         </div>
-        <button class="toggle-pill${st.hitStop ? ' on' : ''}" id="set-hitstop" aria-pressed="${st.hitStop}">${st.hitStop ? 'ON' : 'OFF'}</button>
+        <button class="toggle-pill${st.hitStop ? ' on' : ''}" id="set-hitstop" aria-pressed="${st.hitStop}">${st.hitStop ? '켜짐' : '꺼짐'}</button>
       </div>
       <div class="setting-row">
         <div>
-          <div class="setting-name">Render Quality</div>
-          <div class="setting-desc">HDR lighting shaders, motion blur, bloom &amp; shadow resolution</div>
+          <div class="setting-name">렌더링 품질</div>
+          <div class="setting-desc">HDR 조명 셰이더, 모션 블러, 블룸, 그림자 해상도</div>
         </div>
-        <button class="toggle-pill${st.quality === 'high' ? ' on' : ''}" id="set-quality">${st.quality.toUpperCase()}</button>
+        <button class="toggle-pill${st.quality === 'high' ? ' on' : ''}" id="set-quality">${st.quality === 'high' ? '높음' : '보통'}</button>
       </div>
     `;
   }
@@ -1086,60 +1089,60 @@ export class HudController {
 
   private buildTouchControls(): void {
     this.touchLayer.innerHTML = `
-      <div class="touch-move-zone" id="touch-zone" role="region" aria-label="Movement thumbstick">
+      <div class="touch-move-zone" id="touch-zone" role="region" aria-label="이동 조이스틱">
         <div class="touch-stick" id="touch-stick">
           <div class="touch-stick-cross"></div>
           <div class="touch-knob" id="touch-knob"></div>
         </div>
       </div>
 
-      <div class="touch-cluster" id="touch-cluster" role="group" aria-label="Combat and parkour actions">
-        <button class="touch-action primary slot-slash" id="t-slash" aria-label="Slash attack, hold for combo">
+      <div class="touch-cluster" id="touch-cluster" role="group" aria-label="전투 및 파쿠르 동작">
+        <button class="touch-action primary slot-slash" id="t-slash" aria-label="베기 공격, 길게 눌러 연속기">
           <span class="ta-icon">${SLASH_SVG}</span>
-          <span class="ta-lbl">SLASH</span>
+          <span class="ta-lbl">베기</span>
         </button>
 
-        <button class="touch-action slot-jump" id="t-jump" aria-label="Jump, wall-kick, or vault enemy">
+        <button class="touch-action slot-jump" id="t-jump" aria-label="점프, 벽 차기, 적 도약">
           <span class="ta-badge" id="tb-jump"></span>
           <span class="ta-icon">${JUMP_SVG}</span>
-          <span class="ta-lbl">JUMP</span>
+          <span class="ta-lbl">점프</span>
         </button>
 
-        <button class="touch-action slot-kick" id="t-kick" aria-label="Shinobi kick, enemy vault, or air dive-kick">
+        <button class="touch-action slot-kick" id="t-kick" aria-label="닌자 발차기, 적 도약, 공중 급강하 발차기">
           <span class="ta-icon">${KICK_SVG}</span>
-          <span class="ta-lbl">KICK</span>
+          <span class="ta-lbl">발차기</span>
         </button>
 
-        <button class="touch-action slot-slide" id="t-slide" aria-label="Kinetic slide">
+        <button class="touch-action slot-slide" id="t-slide" aria-label="슬라이드">
           <span class="ta-icon">${SLIDE_SVG}</span>
-          <span class="ta-lbl">SLIDE</span>
+          <span class="ta-lbl">슬라이드</span>
         </button>
 
-        <button class="touch-action slot-dash" id="t-dash" aria-label="Fold dash">
+        <button class="touch-action slot-dash" id="t-dash" aria-label="접기 대시">
           <span class="ta-badge show" id="tb-dash">2</span>
           <span class="ta-icon">${DASH_SVG}</span>
-          <span class="ta-lbl">DASH</span>
+          <span class="ta-lbl">대시</span>
         </button>
 
-        <button class="touch-action util slot-parry" id="t-parry" aria-label="Ink parry and deflect">
+        <button class="touch-action util slot-parry" id="t-parry" aria-label="먹 패링 및 쳐내기">
           <span class="ta-icon">${PARRY_SVG}</span>
-          <span class="ta-lbl">PARRY</span>
+          <span class="ta-lbl">패링</span>
         </button>
 
-        <button class="touch-action util slot-snap" id="t-snap" aria-label="Snap crimson crease seal">
+        <button class="touch-action util slot-snap" id="t-snap" aria-label="붉은 접힌 선 봉인 스냅">
           <span class="ta-badge" id="tb-snap"></span>
           <span class="ta-icon">${SNAP_SVG}</span>
-          <span class="ta-lbl">SNAP</span>
+          <span class="ta-lbl">스냅</span>
         </button>
 
-        <button class="touch-action mini slot-crane" id="t-crane" aria-label="Crane storm spirit art">
+        <button class="touch-action mini slot-crane" id="t-crane" aria-label="학의 폭풍 영혼 기술">
           <span class="ta-icon">${CRANE_SVG}</span>
-          <span class="ta-lbl">CRANE</span>
+          <span class="ta-lbl">학</span>
         </button>
 
-        <button class="touch-action mini slot-ult" id="t-ult" aria-label="Thousand-fold flash ultimate">
+        <button class="touch-action mini slot-ult" id="t-ult" aria-label="천 겹 섬광 궁극기">
           <span class="ta-icon">${FLASH_SVG}</span>
-          <span class="ta-lbl">FLASH</span>
+          <span class="ta-lbl">섬광</span>
         </button>
       </div>
     `;

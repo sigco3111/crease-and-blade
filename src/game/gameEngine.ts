@@ -32,11 +32,11 @@ import { PlayerController } from './player';
 import { createBaseStats, rollUpgrades, UPGRADE_POOL } from './upgrades';
 
 const LOAD_LABELS = [
-  'Stretching Washi Parchment…',
-  'Folding Origami Ronin…',
-  'Sharpening Paper Cranes…',
-  'Sculpting Folded Oni…',
-  'Awakening Kuro-Oru Shogun…',
+  '와시 종이를 펼치는 중…',
+  '오리가미 낭인을 접는 중…',
+  '종이학을 벼리는 중…',
+  '접힌 오니를 빚는 중…',
+  '쿠로오루 쇼군을 깨우는 중…',
 ];
 
 const CRANE_STORM_COST = 50;
@@ -247,7 +247,7 @@ export class GameEngine {
 
     this.ready = true;
     this.assetsReady = true;
-    this.loadLabel = 'Shrine Ready — Enter When Prepared';
+    this.loadLabel = '신사 준비 완료 — 준비되면 입장하세요';
     this.emitHud();
   }
 
@@ -448,7 +448,7 @@ export class GameEngine {
       this.encounterElapsed = 0;
     }
     this.world.setEncounterGates(this.activeChapter.arenaMinX, this.activeChapter.arenaMaxX, false);
-    this.waveBanner = `SEAL BROKEN — WALL-SPRINT EAST TO ${this.activeChapter.title}`;
+    this.waveBanner = `봉인 해제 — 동쪽으로 벽 질주: ${this.activeChapter.title}`;
     this.waveBannerTimer = 3.2;
 
     this.phase = 'playing';
@@ -485,7 +485,7 @@ export class GameEngine {
     this.sound.playSlash(2);
     this.player.triggerSnapFlourish();
     this.vfx.spawnShockRing(this.player.x, this.player.z, 0.4, 3.6, 0xff4234, 0.36);
-    this.vfx.spawnFloatingText(this.player.x, this.player.y + 2.5, this.player.z, 'CRANE STORM!', {
+    this.vfx.spawnFloatingText(this.player.x, this.player.y + 2.5, this.player.z, '학의 폭풍!', {
       critical: true,
     });
     for (let i = 0; i < 5; i++) {
@@ -517,7 +517,7 @@ export class GameEngine {
     this.vfx.spawnInkDecal(this.player.x, this.player.z, { variant: 'crimson', scale: 3.8, opacity: 0.78 });
     this.vfx.spawnInkDecal(this.player.x + 0.9, this.player.z - 0.4, { variant: 'slash', scale: 3.0 });
     this.vfx.spawnInkDecal(this.player.x - 0.9, this.player.z + 0.4, { variant: 'slash', scale: 3.0 });
-    this.vfx.spawnFloatingText(this.player.x, this.player.y + 2.8, this.player.z, 'THOUSAND-FOLD FLASH!', {
+    this.vfx.spawnFloatingText(this.player.x, this.player.y + 2.8, this.player.z, '천 겹 섬광!', {
       critical: true,
     });
 
@@ -617,7 +617,7 @@ export class GameEngine {
         ev.comboStep === 2 ? 0.34 : 0.10
       );
       if (ev.fromSlide) {
-        this.vfx.spawnFloatingText(ev.x, ev.y + 2.2, ev.z, 'SLIDE-CUT!', { critical: true });
+        this.vfx.spawnFloatingText(ev.x, ev.y + 2.2, ev.z, '슬라이드 베기!', { critical: true });
       }
       this.pulseHaptic(ev.comboStep === 2 ? 16 : 8);
 
@@ -744,7 +744,7 @@ export class GameEngine {
       this.vfx.spawnSlideSmear(x, y, z, dirX, dirZ);
       this.vfx.spawnShockRing(x, z, 0.2, 1.45, 0xe84836, 0.24);
       this.addKineticBlurWorld(dirX, 0, dirZ, 0.013, 0.10);
-      this.setParkourBadge('KINETIC SLIDE', 0.85);
+      this.setParkourBadge('슬라이드', 0.85);
       this.pulseHaptic(12);
     };
 
@@ -760,9 +760,9 @@ export class GameEngine {
       this.vfx.spawnShockRing(x, z, 0.25, 2.2, 0xf2b544, 0.28);
       this.vfx.spawnKineticStreak(x, y + 0.5, z, dirX, 0.8, dirZ, 3.0, 0.34, 0xffd268, 0.24);
       this.vfx.spawnPaperShards(x, y + 0.25, z, 10, true);
-      this.vfx.spawnFloatingText(x, y + 2.2, z, 'SLIDE-VAULT!', { heal: true });
+      this.vfx.spawnFloatingText(x, y + 2.2, z, '슬라이드 도약!', { heal: true });
       this.addKineticBlurWorld(dirX, 0.72, dirZ, 0.024, 0.22);
-      this.setParkourBadge('SLIDE-VAULT', 1.0);
+      this.setParkourBadge('슬라이드 도약', 1.0);
       this.pulseHaptic(14);
     };
 
@@ -770,10 +770,10 @@ export class GameEngine {
     this.player.onWallKick = (x, y, z, reboundX, reboundZ) => {
       this.sound.playKick(true);
       this.vfx.spawnWallKickBurst(x, y, z, reboundX, reboundZ);
-      this.vfx.spawnFloatingText(x, y + 2.1, z, 'WALL-KICK!', { heal: true });
+      this.vfx.spawnFloatingText(x, y + 2.1, z, '벽 차기!', { heal: true });
       this.gainSpirit(6);
       this.addKineticBlurWorld(reboundX, 0.88, reboundZ, 0.026, 0.26);
-      this.setParkourBadge('WALL-KICK', 1.05);
+      this.setParkourBadge('벽 차기', 1.05);
       this.pulseHaptic(18);
     };
 
@@ -781,10 +781,10 @@ export class GameEngine {
     this.player.onEnemyVaultKick = (ev) => {
       this.sound.playKick(true);
       this.vfx.spawnKickBurst(ev.x, ev.y, ev.z, ev.yaw, false, 0xffc84a);
-      this.vfx.spawnFloatingText(ev.x, ev.y + 2.5, ev.z, 'ENEMY VAULT!', { critical: true });
+      this.vfx.spawnFloatingText(ev.x, ev.y + 2.5, ev.z, '적 도약!', { critical: true });
       this.addKineticBlurWorld(-Math.sin(ev.yaw), 1.1, -Math.cos(ev.yaw), 0.026, 0.36);
       this.triggerImpactPulse(0.36);
-      this.setParkourBadge('ENEMY VAULT', 1.15);
+      this.setParkourBadge('적 도약', 1.15);
       this.pulseHaptic([14, 20, 18]);
 
       const target = this.enemies.enemies.find((e) => e.id === ev.targetEnemyId);
@@ -815,7 +815,7 @@ export class GameEngine {
       const fwdX = Math.sin(ev.yaw);
       const fwdZ = Math.cos(ev.yaw);
       this.addKineticBlurWorld(fwdX, 0.1, fwdZ, 0.021, 0.18);
-      this.setParkourBadge('SHINOBI KICK', 0.8);
+      this.setParkourBadge('닌자 발차기', 0.8);
 
       let hits = 0;
       for (let i = this.enemies.enemies.length - 1; i >= 0; i--) {
@@ -838,7 +838,7 @@ export class GameEngine {
       }
       if (hits > 0) {
         this.sound.playKick(true);
-        this.vfx.spawnFloatingText(ev.x + fwdX * 1.1, ev.y + 2.2, ev.z + fwdZ * 1.1, 'STAGGER KICK!', {
+        this.vfx.spawnFloatingText(ev.x + fwdX * 1.1, ev.y + 2.2, ev.z + fwdZ * 1.1, '휘청 발차기!', {
           heal: true,
         });
         this.triggerImpactPulse(0.26);
@@ -853,7 +853,7 @@ export class GameEngine {
       this.sound.playKick(false);
       this.vfx.spawnKickBurst(x, y, z, Math.atan2(dirX, dirZ), true, 0xff5a36);
       this.addKineticBlurWorld(dirX, -0.78, dirZ, 0.028, 0.28);
-      this.setParkourBadge('DIVE-KICK', 0.95);
+      this.setParkourBadge('급강하 발차기', 0.95);
       this.pulseHaptic(14);
     };
 
@@ -872,7 +872,7 @@ export class GameEngine {
       this.triggerImpactPulse(0.62);
       this.vfx.spawnShockRing(this.player.x, this.player.z, 0.4, 3.2, 0xf2b544, 0.34);
       this.vfx.spawnPaperShards(this.player.x, 1.2, this.player.z, 16, true);
-      this.vfx.spawnFloatingText(this.player.x, 2.5, this.player.z, 'PARRY!', { heal: true });
+      this.vfx.spawnFloatingText(this.player.x, 2.5, this.player.z, '패링!', { heal: true });
       if (this.settings.hitStop) this.hitStopTimer = Math.max(this.hitStopTimer, 0.055);
       // Stun nearby attacking enemy
       for (const e of this.enemies.enemies) {
@@ -886,7 +886,7 @@ export class GameEngine {
       this.sound.playPlayerHurt();
       this.stats.hp = Math.max(1, this.stats.hp - damage);
       this.vfx.spawnShockRing(this.player.x, this.player.z, 0.3, 2.0, 0x261e1a, 0.3);
-      this.vfx.spawnFloatingText(this.player.x, 2.4, this.player.z, `-${damage} CHASM`, { critical: true });
+      this.vfx.spawnFloatingText(this.player.x, 2.4, this.player.z, `-${damage} 낭떠러지`, { critical: true });
       this.emitHud();
     };
 
@@ -897,7 +897,7 @@ export class GameEngine {
       } else if (outcome === 'blocked') {
         this.sound.playUpgradeChime();
         this.vfx.spawnShockRing(this.player.x, this.player.z, 0.5, 2.8, 0xfff0dc, 0.3);
-        this.vfx.spawnFloatingText(this.player.x, 2.2, this.player.z, 'WARD!', { heal: true });
+        this.vfx.spawnFloatingText(this.player.x, 2.2, this.player.z, '수호!', { heal: true });
       } else if (outcome === 'hit' || outcome === 'dead') {
         this.sound.playPlayerHurt();
         if (this.settings.screenShake) this.shakeIntensity = Math.max(this.shakeIntensity, 0.44);
@@ -916,7 +916,7 @@ export class GameEngine {
       this.sound.playUpgradeChime();
       this.gainSpirit(18);
       this.vfx.spawnShockRing(px, pz, 0.3, 2.5, 0xf2b544, 0.28);
-      this.vfx.spawnFloatingText(px, 2.4, pz, 'REFLECT!', { heal: true });
+      this.vfx.spawnFloatingText(px, 2.4, pz, '반사!', { heal: true });
       if (this.settings.hitStop) this.hitStopTimer = Math.max(this.hitStopTimer, 0.04);
     };
 
@@ -1067,7 +1067,7 @@ export class GameEngine {
         seal.centroid.x,
         3.6,
         seal.centroid.z,
-        polygonHits >= 2 ? `SEALED FOLD ×${polygonHits}!` : 'SEALED SNAP!',
+        polygonHits >= 2 ? `봉인 접힘 ×${polygonHits}!` : '봉인 스냅!',
         { critical: true }
       );
     }
@@ -1303,7 +1303,7 @@ export class GameEngine {
         this.sound.playUpgradeChime();
         this.gainSpirit(18);
         this.vfx.spawnShockRing(hx, hz, 0.3, 2.4, 0xf2b544, 0.28);
-        this.vfx.spawnFloatingText(hx, 2.2, hz, 'PARRY +18 SPIRIT!', { heal: true });
+        this.vfx.spawnFloatingText(hx, 2.2, hz, '패링 +18 기운!', { heal: true });
       },
       onCheckEnemiesOnSpikes: (sx, sz, hw, hd) => {
         for (let i = this.enemies.enemies.length - 1; i >= 0; i--) {
@@ -1333,7 +1333,7 @@ export class GameEngine {
             { stun: 0.58 }
           );
           this.vfx.spawnPaperShards(e.x, 0.5, e.z, 7, false);
-          this.vfx.spawnFloatingText(e.x, 1.8, e.z, 'SWEEP!', { heal: true });
+          this.vfx.spawnFloatingText(e.x, 1.8, e.z, '쓸어베기!', { heal: true });
           this.gainSpirit(6);
           this.bumpCombo();
           if (killed) this.onEnemyKilled(e.scoreValue, { x: e.x, z: e.z });
@@ -1360,7 +1360,7 @@ export class GameEngine {
           );
           this.vfx.spawnKickBurst(e.x, 0.6, e.z, this.player.yaw, true, 0xff4632);
           this.vfx.spawnInkDecal(e.x, e.z, { variant: 'sumi', scale: 1.9, opacity: 0.68 });
-          this.vfx.spawnFloatingText(e.x, 2.3, e.z, 'DIVE-KICK!', { critical: true });
+          this.vfx.spawnFloatingText(e.x, 2.3, e.z, '급강하 발차기!', { critical: true });
           this.triggerImpactPulse(0.45);
           this.addKineticBlurWorld(-this.player.vx, 10, -this.player.vz, 0.024, 0.36);
           this.gainSpirit(14);

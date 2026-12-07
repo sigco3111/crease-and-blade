@@ -32,7 +32,7 @@ export const ROAD_CHASMS: ChasmGap[] = [
     wallZ: -4.45,
     wallMinX: 19.4,
     wallMaxX: 25.4,
-    label: 'BROKEN ROAD — WALL-SPRINT NORTH WALL [SPACE] OR AIR-DASH [SHIFT]',
+    label: '끊어진 길 — 북쪽 벽 질주 [SPACE] 또는 공중 대시 [SHIFT]',
   },
   {
     id: 'chasm-broken-bridge',
@@ -43,7 +43,7 @@ export const ROAD_CHASMS: ChasmGap[] = [
     wallZ: -4.45,
     wallMinX: 45.6,
     wallMaxX: 51.8,
-    label: 'COLLAPSED BRIDGE — WALL-SPRINT CRIMSON ARCH [SPACE] →',
+    label: '무너진 다리 — 붉은 아치 벽 질주 [SPACE] →',
   },
   {
     id: 'chasm-lantern-ravine',
@@ -54,7 +54,7 @@ export const ROAD_CHASMS: ChasmGap[] = [
     wallZ: -4.45,
     wallMinX: 76.0,
     wallMaxX: 82.0,
-    label: 'SHATTERED RAVINE — WALL-SPRINT TEMPLE MURAL [SPACE] →',
+    label: '갈라진 골짜기 — 사원 벽화 벽 질주 [SPACE] →',
   },
 ];
 
